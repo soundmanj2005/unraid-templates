@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>
+**Steward by FlexTek**: a self-hosted personal finance dashboard for Unraid. Link banks through Plaid (or import statements), then track budgets, bills, goals, net worth, investments, debts and a side business with mileage and estimated taxes. Everything stays on your own server.
+
+Steward is free for personal use and for tracking your own business. Its source is on GitHub under the PolyForm Noncommercial 1.0.0 license. These Unraid templates are MIT licensed.
+
+Questions, bugs and feature requests: open an issue at https://github.com/soundmanj2005/steward/issues
+  </Profile>
+  <Icon>https://raw.githubusercontent.com/soundmanj2005/steward/main/static/icons/icon-512.png</Icon>
+  <WebPage>https://github.com/soundmanj2005/steward</WebPage>
+  <Photo>https://raw.githubusercontent.com/soundmanj2005/steward/main/docs/screenshots/dashboard.png</Photo>
+</CommunityApplications>
