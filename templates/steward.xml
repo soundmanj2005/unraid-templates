@@ -1,8 +1,7 @@
-<?xml version="1.0"?>
 <Container version="2">
-  <Name>steward</Name>
+  <Name>Steward</Name>
   <Repository>ghcr.io/soundmanj2005/steward:latest</Repository>
-  <Registry>https://github.com/soundmanj2005/steward/pkgs/container/steward</Registry>
+  <Registry>https://ghcr.io</Registry>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>bash</Shell>
@@ -10,6 +9,17 @@
   <Support>https://github.com/soundmanj2005/steward/issues</Support>
   <Project>https://github.com/soundmanj2005/steward</Project>
   <Overview>Steward by FlexTek: a self-hosted personal finance dashboard. Links banks through Plaid, budgets, bills, goals, investments, business P&amp;L with mileage and estimated taxes, a document vault, statement import, a monthly email digest and an optional Claude assistant. Everything stays on this server.</Overview>
+  <Description>**Steward by FlexTek** is a self-hosted personal finance dashboard, a private replacement for Mint.
+
+- Link banks through Plaid, or import CSV, OFX and PDF statements
+- Automatic categorizing with your own rules, plus split transactions
+- Budgets, sinking funds, bills, goals, debts and net worth over time
+- Investments, cash flow forecast, reports and tax estimates
+- Side business P&amp;L with mileage and receipts (OCR)
+- Encrypted nightly backups, email alerts and a monthly digest
+- Optional Claude assistant (bring your own Anthropic API key)
+
+Everything stays on your server. Free for personal use and for tracking your own business. Source on GitHub under the PolyForm Noncommercial 1.0.0 license.</Description>
   <Category>Productivity: Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/soundmanj2005/unraid-templates/main/templates/steward.xml</TemplateURL>
