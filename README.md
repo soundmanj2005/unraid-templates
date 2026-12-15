@@ -1,7 +1,8 @@
 # FlexTek Unraid templates
 
 Unraid Community Apps templates maintained by FlexTek. Install from the **Apps** tab in Unraid by
-searching for **Steward**.
+searching for **Steward**. New to it? Start with
+[Setting up Steward on Unraid](#setting-up-steward-on-unraid).
 
 | App | Template |
 | --- | --- |
@@ -10,6 +11,97 @@ searching for **Steward**.
 This repository holds only the Unraid templates, and they are MIT licensed (see [LICENSE](LICENSE)).
 Steward itself is licensed separately under the PolyForm Noncommercial License 1.0.0; links to
 "LICENSE" below go to Steward's own license. Support: https://github.com/soundmanj2005/steward/issues
+
+## Setting up Steward on Unraid
+
+### 1. Install
+
+1. In Unraid, open the **Apps** tab, search for **Steward** and click **Install**.
+2. Fill in the settings below, then click **Apply**. Unraid downloads the image and starts the container.
+
+| Setting | What to put |
+| --- | --- |
+| **Web UI port** | `8090` unless something else uses it. Don't forward this port on your router. |
+| **Data** | `/mnt/user/appdata/steward/data`. Holds the database, its encryption key, receipts and documents. |
+| **Password** | Required. At least 12 characters. This is how you sign in at first. |
+| **Username** | Optional. Set it and the sign-in page asks for a username and password. |
+| **Plaid client ID / secret / environment** | Optional. Only needed to link real banks (see step 4). Leave blank to try Steward with demo data or imported statements. |
+| **Anthropic API key** | Optional. Turns on the Ask tab. You can also paste it later in Settings. |
+
+Click **Show more settings** for the optional extras: the daily sync hour, email (SMTP) for alerts
+and the monthly digest, a RentCast key for home values, and a backup passphrase for nightly
+encrypted backups. Unraid passes its own time zone to the container.
+
+### 2. Sign in
+
+Open `http://<your-unraid-ip>:8090` (or click the Steward icon on the **Docker** tab and choose
+**WebUI**). Sign in with the password you set. Read and accept the disclaimer on first run.
+
+To give each person in your household their own sign-in, go to **Settings > People**. After you add
+yourself there, the Password setting in the template is no longer used.
+
+### 3. Get your free license key
+
+1. Sign up at https://licensing.soundmanj.xyz and confirm your email.
+2. Sign in and press **Get my license key**. Copy the key (it starts with `FLX-`).
+3. In Steward, open the profile button at the top left, then **Settings > License**, paste the key
+   and press **Activate**.
+
+### 4. Link your banks (optional)
+
+1. Create a free account at https://dashboard.plaid.com and copy your keys from
+   **Developers > Keys**.
+2. On Unraid's **Docker** tab, click the Steward icon, choose **Edit**, and fill in **Plaid client
+   ID** and **Plaid secret**. Leave **Plaid environment** on `sandbox` to practice with Plaid's fake
+   banks (username `user_good`, password `pass_good`), or set it to `production` with your
+   production secret for your real accounts.
+3. Click **Apply** to restart Steward, then go to **Accounts > Link a bank**.
+
+No Plaid? Use **Import** to load CSV, OFX or PDF statements from your bank instead.
+
+### 5. Back up your data
+
+Everything lives in `/mnt/user/appdata/steward/data`. Back it up one of these ways:
+
+- **Nightly encrypted backups:** Edit the container, set **Backup passphrase** under **Show more
+  settings**, and click Apply. Steward writes a backup to `data/backups/` after each daily sync and
+  keeps the last 14. Keep the passphrase in a password manager. Without it, a backup can't be opened.
+- **Unraid's appdata backup plugin:** include the `steward` folder.
+- **On demand:** **Settings > Backups > Download encrypted backup**.
+
+To restore a nightly backup, open the Unraid terminal and run:
+
+```bash
+docker exec -it Steward python -m app.backup restore /app/data/backups/<file>.stwbak
+```
+
+Then restart the container. The old data is moved to `data/pre-restore-<time>/`, not deleted.
+
+### 6. Use it away from home (optional)
+
+Keep Steward off the public internet. To reach it from your phone, use Unraid's built-in
+**WireGuard VPN** or the **Tailscale** plugin. With Tailscale, run
+`tailscale serve --https=443 http://127.0.0.1:8090` on the server to get an HTTPS address. Steward
+can then be installed on your phone's home screen (Safari: Share > **Add to Home Screen**; Chrome:
+menu > **Install app**).
+
+### Updating
+
+Unraid shows **apply update** on the **Docker** tab when a new image is out. Click it, and your data
+folder is kept. Back up first if you like.
+
+### Moving from another computer
+
+Stop Steward on the old machine, then copy its whole `data/` folder into
+`/mnt/user/appdata/steward/data` before you start the container. The database, encryption key and
+API token travel together, and the database can't be read without the key. If it had a license key,
+remove the license under **Settings > License** on the old one first so the key can move.
+
+### Getting help
+
+Open an issue at https://github.com/soundmanj2005/steward/issues.
+
+---
 
 The rest of this page is Steward's README, copied from
 [soundmanj2005/steward](https://github.com/soundmanj2005/steward).
