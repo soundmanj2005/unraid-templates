@@ -1144,7 +1144,7 @@ Report security problems privately as described in [SECURITY.md](https://github.
 
 Steward is free, with no paid tier, no ads and no tracking, and that won't change. If you'd
 like to say thanks or help cover development time, you can
-[buy me a coffee on Ko-fi](https://ko-fi.com/KOFI_NAME). Every feature works the same whether you donate or not.
+[buy me a coffee on Ko-fi](https://ko-fi.com/soundmanj2005). Every feature works the same whether you donate or not.
 
 ## License
 
