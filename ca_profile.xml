@@ -10,6 +10,8 @@ Questions, bugs and feature requests: open an issue at https://github.com/soundm
   <Icon>https://raw.githubusercontent.com/soundmanj2005/steward/main/static/icons/icon-512.png</Icon>
   <WebPage>https://github.com/soundmanj2005/steward</WebPage>
   <Forum>https://github.com/soundmanj2005/steward/issues</Forum>
+  <DonateText>Steward is free and always will be. If it helps you, you can support it on Ko-fi.</DonateText>
+  <DonateLink>https://ko-fi.com/soundmanj2005</DonateLink>
   <Photo>https://raw.githubusercontent.com/soundmanj2005/steward/main/docs/screenshots/dashboard.png</Photo>
   <Photo>https://raw.githubusercontent.com/soundmanj2005/steward/main/docs/screenshots/transactions.png</Photo>
   <Photo>https://raw.githubusercontent.com/soundmanj2005/steward/main/docs/screenshots/budgets.png</Photo>
