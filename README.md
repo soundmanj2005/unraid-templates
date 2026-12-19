@@ -1140,6 +1140,12 @@ use **Load demo data** instead.
 
 Report security problems privately as described in [SECURITY.md](https://github.com/soundmanj2005/steward/blob/main/SECURITY.md), not in a public issue.
 
+## Support Steward
+
+Steward is free, with no paid tier, no ads and no tracking, and that won't change. If you'd
+like to say thanks or help cover development time, you can
+[buy me a coffee on Ko-fi](https://ko-fi.com/KOFI_NAME). Every feature works the same whether you donate or not.
+
 ## License
 
 Steward is **source-available, not open source**. You can read, run, copy and change the code
